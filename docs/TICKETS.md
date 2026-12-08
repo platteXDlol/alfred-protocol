@@ -29,6 +29,8 @@ Deps: P2.
 
 **P4 Response examples** – `docs/api-examples`
 An example for every response in `openapi.yaml`, so mock servers return realistic data.
+Decided: one inline `example` per JSON response (zip export excluded); enforced by the Spectral rule
+`response-example-required` and `oas3-valid-media-example`, both errors.
 Deps: P1.
 
 **P5 Release v0.1.0** – owner tags `v0.1.0` after P1–P4 are merged; CHANGELOG section renamed.
