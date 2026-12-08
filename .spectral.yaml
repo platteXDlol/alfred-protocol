@@ -1,0 +1,4 @@
+extends: ["spectral:oas"]
+rules:
+  # Every operation has a `summary`; a separate description would mostly repeat it.
+  operation-description: off

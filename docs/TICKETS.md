@@ -3,14 +3,16 @@
 One ticket = one branch = one PR. Ask the owner before every open decision (marked **Q**).
 
 **P1 Contract CI** – `ci/contract-lint`
-GitHub Actions on every PR: lint `openapi.yaml`, validate JSON schemas and example messages.
-Q: tool (recommended: Redocly CLI for OpenAPI; a JSON-schema validator for `schemas/`).
+GitHub Actions on every PR: lint `openapi.yaml`.
+Decided: Spectral (`spectral:oas`, `operation-description` off), pinned via `package.json`; only errors fail.
+JSON-schema validation moved to P2, where the first schemas exist.
 - Given an invalid `openapi.yaml`, when a PR is opened, then CI fails.
 Deps: none.
 
 **P2 Device event schemas** – `feat/device-event-schemas`
 JSON schemas in `schemas/` for every `alfred-*` event and `error`, with example messages.
-Q: capability list, emotion list, barge-in behaviour (PROTOCOL.md sections 4.1, 4.5, 5).
+Adds a CI step that validates the schemas and the examples against them (moved here from P1).
+Q: JSON-schema validator. Q: capability list, emotion list, barge-in behaviour (PROTOCOL.md sections 4.1, 4.5, 5).
 - Given an example message that breaks its schema, then CI fails.
 Deps: P1.
 
