@@ -1,0 +1,1 @@
+{"type": "alfred-hello", "data": {"token": "dev_77b2e0", "protocol": "0.1.0", "device": {"type": "satellite", "capabilities": ["audio-in", "audio-out", "wake-word"]}}}

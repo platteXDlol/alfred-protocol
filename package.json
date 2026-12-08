@@ -5,9 +5,10 @@
   "license": "MPL-2.0",
   "scripts": {
     "lint": "spectral lint openapi.yaml",
-    "test": "spectral lint test/fixtures/invalid-openapi.yaml; test $? -eq 1"
+    "test": "spectral lint test/fixtures/invalid-openapi.yaml; test $? -eq 1 && node --test"
   },
   "devDependencies": {
-    "@stoplight/spectral-cli": "6.17.1"
+    "@stoplight/spectral-cli": "6.17.1",
+    "ajv": "8.20.0"
   }
 }
