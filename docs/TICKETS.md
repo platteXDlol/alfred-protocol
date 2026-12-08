@@ -20,8 +20,11 @@ the server ends TTS with `audio-stop` and sends `alfred-state listening`; unknow
 Deps: P1.
 
 **P3 Browser transport** – `feat/browser-transport`
-Wyoming over WebSocket for push-to-talk in the dashboard: path, port, message framing, auth
-(Q: session cookie of the logged-in owner vs. a browser device token).
+Wyoming over WebSocket for push-to-talk in the dashboard: path, port, message framing, auth.
+Decided: owner session cookie + `Origin` check (`alfred-hello` without token); `/api/v1/voice` on the
+HTTP port, also in openapi.yaml (101/401/403); Wyoming TCP default port 10700; one binary message =
+one event with the TCP bytes, text message → close 1003; temporary `deviceId` per connection;
+logout/password change closes the socket.
 Deps: P2.
 
 **P4 Response examples** – `docs/api-examples`
