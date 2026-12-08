@@ -1,0 +1,13 @@
+{
+  "name": "alfred-protocol",
+  "private": true,
+  "description": "Contract checks for the Alfred API and device protocol",
+  "license": "MPL-2.0",
+  "scripts": {
+    "lint": "spectral lint openapi.yaml",
+    "test": "spectral lint test/fixtures/invalid-openapi.yaml; test $? -eq 1"
+  },
+  "devDependencies": {
+    "@stoplight/spectral-cli": "6.17.1"
+  }
+}
