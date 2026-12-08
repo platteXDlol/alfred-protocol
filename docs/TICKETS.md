@@ -34,4 +34,5 @@ Decided: one inline `example` per JSON response (zip export excluded); enforced 
 Deps: P1.
 
 **P5 Release v0.1.0** – owner tags `v0.1.0` after P1–P4 are merged; CHANGELOG section renamed.
+Decided: "draft" label dropped (`info.version: 0.1.0`, status lines in PROTOCOL.md and README.md).
 Deps: P1–P4.
