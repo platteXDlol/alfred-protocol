@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "alfred-state",
+  "description": "Server → device, what the assistant is doing, for animations (PROTOCOL.md 4.3).",
+  "type": "object",
+  "required": ["type", "data"],
+  "properties": {
+    "type": { "const": "alfred-state" },
+    "data": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": { "enum": ["idle", "listening", "thinking", "speaking", "acting"] }
+      }
+    }
+  }
+}

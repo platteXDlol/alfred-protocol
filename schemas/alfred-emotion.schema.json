@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "alfred-emotion",
+  "description": "Server → device, current emotion for the avatar (PROTOCOL.md 4.5).",
+  "type": "object",
+  "required": ["type", "data"],
+  "properties": {
+    "type": { "const": "alfred-emotion" },
+    "data": {
+      "type": "object",
+      "required": ["emotion"],
+      "properties": {
+        "emotion": { "enum": ["neutral", "happy", "worried", "teasing", "thinking", "sad", "surprised"] }
+      }
+    }
+  }
+}

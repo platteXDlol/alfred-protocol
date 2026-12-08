@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "error",
+  "description": "Both directions. Known codes are listed in PROTOCOL.md 4.6; code is a free string so new codes are not breaking.",
+  "type": "object",
+  "required": ["type", "data"],
+  "properties": {
+    "type": { "const": "error" },
+    "data": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "description": "Human-readable, for logs and display." }
+      }
+    }
+  }
+}

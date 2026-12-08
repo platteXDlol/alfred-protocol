@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "alfred-welcome",
+  "description": "Server → device, answer to a valid alfred-hello (PROTOCOL.md 4.2).",
+  "type": "object",
+  "required": ["type", "data"],
+  "properties": {
+    "type": { "const": "alfred-welcome" },
+    "data": {
+      "type": "object",
+      "required": ["deviceId", "protocol", "assistantName"],
+      "properties": {
+        "deviceId": { "type": "string", "minLength": 1 },
+        "protocol": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Protocol version the server speaks." },
+        "assistantName": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

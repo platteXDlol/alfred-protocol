@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "alfred-text",
+  "description": "Server → device, streamed assistant text delta for subtitles and lip sync (PROTOCOL.md 4.4).",
+  "type": "object",
+  "required": ["type", "data"],
+  "properties": {
+    "type": { "const": "alfred-text" },
+    "data": {
+      "type": "object",
+      "required": ["delta"],
+      "properties": {
+        "delta": { "type": "string" }
+      }
+    }
+  }
+}
