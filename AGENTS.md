@@ -32,6 +32,7 @@ Project overview, personas, user stories and all decisions:
 - Versioning: semver git tags (`v0.1.0`). While `0.x` a minor bump may break, a patch never does. The owner creates release tags.
 - Secrets are always write-only in the API (`writeOnly: true`, responses only expose `has…` booleans).
 - Every operation has an `operationId` (used for code generation in Go and TypeScript).
+- Every JSON response has one inline `example` that matches its schema (mock servers return it; `npm run lint` enforces it).
 
 ## Checks
 

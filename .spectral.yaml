@@ -2,6 +2,19 @@ extends: ["spectral:oas"]
 rules:
   # Every operation has a `summary`; a separate description would mostly repeat it.
   operation-description: off
+  # Mock servers (alfred-web) return these examples, so every JSON response needs one ...
+  response-example-required:
+    description: Every JSON response needs an `example`.
+    severity: error
+    resolved: false
+    given:
+      - "$.paths[*][*].responses[*].content['application/json']"
+      - "$.components.responses[*].content['application/json']"
+    then:
+      field: example
+      function: defined
+  # ... and it must match its schema.
+  oas3-valid-media-example: error
 overrides:
   # A WebSocket upgrade answers 101, which is correct but not 2xx/3xx.
   - files: ["openapi.yaml#/paths/~1voice/get/responses"]

@@ -13,6 +13,7 @@ while `0.x`, a minor version may contain breaking changes.
 - Device protocol decisions: capability list, 7 emotions (adds `sad`, `surprised`), barge-in ends TTS with `audio-stop` + `alfred-state listening`, known error codes.
 - Browser transport (`PROTOCOL.md` 1.1): Wyoming over WebSocket at `/api/v1/voice` on the HTTP port, owner session cookie + `Origin` check, one binary message per event. Wyoming TCP default port `10700`.
 - `GET /voice` (`openVoiceSocket`) in `openapi.yaml`: WebSocket upgrade with `101`, `401`, `403`.
+- An inline `example` for every JSON response in `openapi.yaml`, so mock servers return realistic data. `npm run lint` fails if one is missing or does not match its schema.
 
 ### Changed
 - `alfred-hello`: `token` is optional in the schema (omitted on the browser WebSocket; still required on TCP).

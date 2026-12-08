@@ -49,6 +49,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Health" }
+              example: { status: ok, version: 0.1.0, protocolVersion: 0.1.0 }
 
   /setup:
     get:
@@ -66,6 +67,7 @@ paths:
                 required: [setupRequired]
                 properties:
                   setupRequired: { type: boolean }
+              example: { setupRequired: false }
     post:
       operationId: completeSetup
       tags: [setup]
@@ -84,12 +86,14 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Me" }
+              example: { username: bruce }
         "400": { $ref: "#/components/responses/BadRequest" }
         "409":
           description: Setup already done
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: setup_done, message: Setup is already done. Log in instead. }
 
   /auth/login:
     post:
@@ -110,12 +114,14 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Me" }
+              example: { username: bruce }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "429":
           description: Too many failed attempts
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: too_many_attempts, message: Too many failed logins. Try again in 5 minutes. }
 
   /auth/logout:
     post:
@@ -137,6 +143,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Me" }
+              example: { username: bruce }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /auth/password:
@@ -172,6 +179,10 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Provider" }
+              example:
+                - { id: prov_ollama, name: Ollama (local), kind: openai-compatible, baseUrl: "http://ollama:11434/v1", hasApiKey: false }
+                - { id: prov_speaches, name: Speaches (local voice), kind: openai-compatible, baseUrl: "http://speaches:8000/v1", hasApiKey: false }
+                - { id: prov_anthropic, name: Anthropic, kind: anthropic-compatible, baseUrl: "https://api.anthropic.com", hasApiKey: true }
         "401": { $ref: "#/components/responses/Unauthorized" }
     post:
       operationId: createProvider
@@ -188,6 +199,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Provider" }
+              example: { id: prov_anthropic, name: Anthropic, kind: anthropic-compatible, baseUrl: "https://api.anthropic.com", hasApiKey: true }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
@@ -209,6 +221,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Provider" }
+              example: { id: prov_ollama, name: Ollama (GPU box), kind: openai-compatible, baseUrl: "http://192.168.1.20:11434/v1", hasApiKey: false }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -225,6 +238,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: provider_in_use, message: "Ollama (local) is still used for the fast model. Pick another model first." }
 
   /providers/{id}/test:
     parameters:
@@ -239,6 +253,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ProviderTestResult" }
+              example: { ok: true, message: "Connected. 3 models found.", models: ["llama3.2:3b", "qwen2.5:14b", "nomic-embed-text"], voices: [] }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
 
@@ -255,6 +270,9 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Room" }
+              example:
+                - { id: room_living, name: Living room }
+                - { id: room_kitchen, name: Kitchen }
         "401": { $ref: "#/components/responses/Unauthorized" }
     post:
       operationId: createRoom
@@ -271,6 +289,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Room" }
+              example: { id: room_office, name: Office }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
@@ -292,6 +311,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Room" }
+              example: { id: room_living, name: Lounge }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -317,6 +337,10 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Device" }
+              example:
+                - { id: dev_desktop, name: Desk PC, type: desktop, roomId: room_living, online: true, lastSeenAt: "2026-12-08T19:42:10Z" }
+                - { id: dev_kitchen, name: Kitchen satellite, type: satellite, roomId: room_kitchen, online: false, lastSeenAt: "2026-12-07T22:15:03Z" }
+                - { id: dev_phone, name: Bruce's phone, type: phone, roomId: null, online: false, lastSeenAt: null }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /devices/pairing-codes:
@@ -330,6 +354,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/PairingCode" }
+              example: { code: "482913", expiresAt: "2026-12-08T19:52:00Z" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /devices/pair:
@@ -360,12 +385,16 @@ paths:
                 properties:
                   device: { $ref: "#/components/schemas/Device" }
                   token: { type: string }
+              example:
+                device: { id: dev_kitchen, name: Kitchen satellite, type: satellite, roomId: null, online: false, lastSeenAt: null }
+                token: dev_7Qk2mX9vR4tLwN8pZs3c
         "400": { $ref: "#/components/responses/BadRequest" }
         "401":
           description: Code unknown, used or expired
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: invalid_pairing_code, message: "The pairing code is unknown, used or expired. Create a new one in the dashboard." }
 
   /devices/{id}:
     parameters:
@@ -390,6 +419,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Device" }
+              example: { id: dev_kitchen, name: Kitchen satellite, type: satellite, roomId: room_kitchen, online: true, lastSeenAt: "2026-12-08T19:45:31Z" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -413,6 +443,16 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Settings" }
+              example:
+                assistantName: Alfred
+                formOfAddress: Master
+                models:
+                  speechToText: { providerId: prov_speaches, model: Systran/faster-whisper-small.en }
+                  textToSpeech: { providerId: prov_speaches, model: speaches-ai/Kokoro-82M-v1.0-ONNX, voice: bm_george }
+                  fastModel: { providerId: prov_ollama, model: "llama3.2:3b" }
+                  fullModel: { providerId: prov_anthropic, model: claude-sonnet-4-5 }
+                homeAssistant: { url: "http://homeassistant.local:8123", hasToken: true }
+                search: { kind: searxng, url: "http://searxng:8080", hasApiKey: false }
         "401": { $ref: "#/components/responses/Unauthorized" }
     patch:
       operationId: updateSettings
@@ -429,6 +469,16 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Settings" }
+              example:
+                assistantName: Alfred
+                formOfAddress: Sir
+                models:
+                  speechToText: { providerId: prov_speaches, model: Systran/faster-whisper-small.en }
+                  textToSpeech: { providerId: prov_speaches, model: speaches-ai/Kokoro-82M-v1.0-ONNX, voice: bm_george }
+                  fastModel: { providerId: prov_ollama, model: "llama3.2:3b" }
+                  fullModel: null
+                homeAssistant: { url: "http://homeassistant.local:8123", hasToken: true }
+                search: { kind: null, url: null, hasApiKey: false }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
@@ -443,6 +493,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/TestResult" }
+              example: { ok: true, message: "Connected to Home Assistant 2026.12.1. 42 entities exposed." }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /settings/search/test:
@@ -456,6 +507,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/TestResult" }
+              example: { ok: false, message: "SearXNG answered 403: JSON output is disabled. Add 'json' to its search formats." }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /memory/{file}:
@@ -475,6 +527,11 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/MemoryFile" }
+              example:
+                file: user
+                content: "# Bruce\n\n- Prefers to be called Master.\n- Wakes up at 6:30 on weekdays.\n- Drinks his coffee black.\n"
+                sizeBytes: 99
+                limitBytes: 16384
         "401": { $ref: "#/components/responses/Unauthorized" }
     put:
       operationId: putMemoryFile
@@ -495,12 +552,18 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/MemoryFile" }
+              example:
+                file: memory
+                content: "# Memory\n\n- 2026-12-06: Car is due for service in January.\n- Alfred reminds Bruce to water the plants on Sundays.\n"
+                sizeBytes: 114
+                limitBytes: 16384
         "401": { $ref: "#/components/responses/Unauthorized" }
         "413":
           description: Content exceeds the size limit; nothing was changed
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: too_large, message: "MEMORY.md would be 17020 bytes; the limit is 16384. Nothing was saved." }
 
   /memory/export:
     get:
@@ -541,6 +604,19 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Turn" }
+              example:
+                - id: turn_0042
+                  deviceId: dev_desktop
+                  startedAt: "2026-12-08T19:40:12Z"
+                  path: full-model
+                  transcript: How long do I boil an egg for a soft yolk?
+                  timingsMs: { speechToText: 230, firstToken: 610, firstAudio: 940, total: 4120 }
+                - id: turn_0041
+                  deviceId: dev_kitchen
+                  startedAt: "2026-12-08T18:05:47Z"
+                  path: home-assistant-intent
+                  transcript: Turn on the kitchen lights
+                  timingsMs: { speechToText: 210, total: 480 }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /voice:
@@ -560,6 +636,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: forbidden_origin, message: "Origin https://evil.example is not allowed." }
 
 components:
   securitySchemes:
@@ -586,16 +663,19 @@ components:
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+          example: { code: invalid_input, message: Some fields are invalid., fields: { password: Must be at least 10 characters. } }
     Unauthorized:
       description: Not logged in or wrong credentials
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+          example: { code: unauthorized, message: Not logged in. }
     NotFound:
       description: No such resource
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+          example: { code: not_found, message: No such resource. }
 
   schemas:
     Error:
