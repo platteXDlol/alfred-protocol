@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "alfred-hello",
+  "description": "Device → server, first event after connecting (PROTOCOL.md 4.1).",
+  "type": "object",
+  "required": ["type", "data"],
+  "properties": {
+    "type": { "const": "alfred-hello" },
+    "data": {
+      "type": "object",
+      "required": ["token", "protocol", "device"],
+      "properties": {
+        "token": { "type": "string", "minLength": 1, "description": "Device token from POST /api/v1/devices/pair." },
+        "protocol": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Protocol version the device speaks." },
+        "device": {
+          "type": "object",
+          "required": ["type", "capabilities"],
+          "properties": {
+            "type": {
+              "description": "Same list as DeviceType in openapi.yaml; keep in sync.",
+              "enum": ["browser", "desktop", "phone", "hologram", "satellite"]
+            },
+            "capabilities": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "enum": ["audio-in", "audio-out", "display", "wake-word"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

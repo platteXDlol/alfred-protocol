@@ -46,11 +46,16 @@ A revoked token is refused at step 3.
 
 All Alfred-specific events start with `alfred-` so they never collide with upstream Wyoming.
 
+Every event below has a JSON schema in [`schemas/`](schemas/) and examples in
+[`examples/`](examples/). A schema checks the event as `{"type": …, "data": …}` after the Wyoming
+extra data is merged into `data`. Unknown fields are allowed, so new optional fields are not breaking.
+
 ### 4.1 `alfred-hello` (device → server)
 ```json
 {"type": "alfred-hello", "data": {"token": "…", "protocol": "0.1.0", "device": {"type": "desktop", "capabilities": ["audio-in", "audio-out", "display"]}}}
 ```
-Capabilities (initial list, *TBD in P2*): `audio-in`, `audio-out`, `display`, `wake-word`.
+Capabilities: `audio-in`, `audio-out`, `display`, `wake-word`.
+Device types: same list as `DeviceType` in openapi.yaml.
 
 ### 4.2 `alfred-welcome` (server → device)
 ```json
@@ -75,12 +80,14 @@ Streamed assistant text deltas, for subtitles and lip sync.
 ```json
 {"type": "alfred-emotion", "data": {"emotion": "happy"}}
 ```
-Emotion list: *TBD in P2* (start small: neutral, happy, worried, teasing, thinking).
+Emotions: `neutral`, `happy`, `worried`, `teasing`, `thinking`, `sad`, `surprised`.
 
 ### 4.6 `error` (both directions)
 ```json
 {"type": "error", "data": {"code": "unauthorized", "message": "Token revoked"}}
 ```
+`code` is a free string so new codes are not breaking; devices only display `message`.
+Known codes: `unauthorized` (missing, unknown or revoked token), `unsupported_protocol`.
 
 ## 5. Voice turn (M1a, push-to-talk / client-delimited)
 
@@ -96,7 +103,8 @@ device                          server
 ```
 
 - A new `audio-start` while a turn is running = **barge-in**: the server stops the current
-  answer and starts listening. *TBD in P2: confirm.*
+  answer, ends a running TTS stream with `audio-stop` and sends `alfred-state listening`.
+  The device stops playback when it receives that state.
 - Wake word on the device and server-side VAD come later (not M1a).
 
 ## 6. Versioning
