@@ -27,7 +27,7 @@ Project overview, personas, user stories and all decisions:
 ## Rules specific to this repo
 
 - **The contract leads.** Server and web follow this repo, never the other way round. A change here is its own PR; server and web adapt in their own PRs afterwards.
-- **"Test first" here means:** add or change an example/schema check that fails, then change the contract (once CI from ticket P1 exists).
+- **"Test first" here means:** add or change an example/schema check that fails, then change the contract.
 - Every change updates `CHANGELOG.md` (section *Unreleased*). Breaking changes are marked **BREAKING**.
 - Versioning: semver git tags (`v0.1.0`). While `0.x` a minor bump may break, a patch never does. The owner creates release tags.
 - Secrets are always write-only in the API (`writeOnly: true`, responses only expose `has…` booleans).
@@ -35,13 +35,15 @@ Project overview, personas, user stories and all decisions:
 
 ## Checks
 
-Until ticket P1 adds CI, validate locally:
+CI (`.github/workflows/contract-lint.yml`) runs the same commands on every pull request. Run them locally before pushing (Node 24):
 
 ```sh
-npx @redocly/cli lint openapi.yaml
+npm ci
+npm run lint   # Spectral lints openapi.yaml with .spectral.yaml
+npm test       # proves the ruleset rejects test/fixtures/invalid-openapi.yaml
 ```
 
-Expected: "Your API description is valid". The two remaining warnings (no 4xx on the public `GET /health` and `GET /setup`) are accepted.
+Only errors fail. Expected: `0 errors`; the one remaining warning (`info-contact`) is accepted.
 
 ## Tickets
 
