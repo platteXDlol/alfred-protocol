@@ -8,9 +8,9 @@
     "type": { "const": "alfred-hello" },
     "data": {
       "type": "object",
-      "required": ["token", "protocol", "device"],
+      "required": ["protocol", "device"],
       "properties": {
-        "token": { "type": "string", "minLength": 1, "description": "Device token from POST /api/v1/devices/pair." },
+        "token": { "type": "string", "minLength": 1, "description": "Device token from POST /api/v1/devices/pair. Required on TCP; omitted on the browser WebSocket (PROTOCOL.md 1.1)." },
         "protocol": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Protocol version the device speaks." },
         "device": {
           "type": "object",

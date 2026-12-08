@@ -11,3 +11,8 @@ while `0.x`, a minor version may contain breaking changes.
 - Contract CI: GitHub Actions lints `openapi.yaml` with Spectral on every pull request (`npm run lint`, `npm test`).
 - JSON schemas (`schemas/`) and valid/invalid examples (`examples/`) for `alfred-hello`, `alfred-welcome`, `alfred-state`, `alfred-text`, `alfred-emotion` and `error`; `npm test` validates them in CI.
 - Device protocol decisions: capability list, 7 emotions (adds `sad`, `surprised`), barge-in ends TTS with `audio-stop` + `alfred-state listening`, known error codes.
+- Browser transport (`PROTOCOL.md` 1.1): Wyoming over WebSocket at `/api/v1/voice` on the HTTP port, owner session cookie + `Origin` check, one binary message per event. Wyoming TCP default port `10700`.
+- `GET /voice` (`openVoiceSocket`) in `openapi.yaml`: WebSocket upgrade with `101`, `401`, `403`.
+
+### Changed
+- `alfred-hello`: `token` is optional in the schema (omitted on the browser WebSocket; still required on TCP).

@@ -2,3 +2,8 @@ extends: ["spectral:oas"]
 rules:
   # Every operation has a `summary`; a separate description would mostly repeat it.
   operation-description: off
+overrides:
+  # A WebSocket upgrade answers 101, which is correct but not 2xx/3xx.
+  - files: ["openapi.yaml#/paths/~1voice/get/responses"]
+    rules:
+      operation-success-response: off

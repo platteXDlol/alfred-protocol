@@ -1,0 +1,1 @@
+{"type": "alfred-hello", "data": {"protocol": "0.1.0", "device": {"type": "browser", "capabilities": ["audio-in", "audio-out", "display"]}}}
