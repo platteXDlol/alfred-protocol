@@ -49,6 +49,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Health" }
+              example: { status: ok, version: 0.1.0, protocolVersion: 0.1.0 }
 
   /setup:
     get:
@@ -66,6 +67,7 @@ paths:
                 required: [setupRequired]
                 properties:
                   setupRequired: { type: boolean }
+              example: { setupRequired: false }
     post:
       operationId: completeSetup
       tags: [setup]
@@ -84,12 +86,14 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Me" }
+              example: { username: bruce }
         "400": { $ref: "#/components/responses/BadRequest" }
         "409":
           description: Setup already done
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: setup_done, message: Setup is already done. Log in instead. }
 
   /auth/login:
     post:
@@ -110,12 +114,14 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Me" }
+              example: { username: bruce }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "429":
           description: Too many failed attempts
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: too_many_attempts, message: Too many failed logins. Try again in 5 minutes. }
 
   /auth/logout:
     post:
@@ -137,6 +143,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Me" }
+              example: { username: bruce }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /auth/password:
