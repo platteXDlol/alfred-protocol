@@ -10,10 +10,27 @@ The HTTP API for the dashboard is in [openapi.yaml](openapi.yaml). This file cov
 
 | Transport | Used by | Why |
 |---|---|---|
-| **Wyoming over TCP** | desktop, phone, hologram, satellites (ESP32, Linux) | Standard voice protocol; existing satellites work unchanged |
-| **Wyoming over WebSocket** | browser push-to-talk in `alfred-web` | Browsers cannot open raw TCP. One Wyoming event per WebSocket message (header JSON line + optional data + optional payload, as binary message) – *TBD in P3* |
+| **Wyoming over TCP**, default port `10700` | desktop, phone, hologram, satellites (ESP32, Linux) | Standard voice protocol and the usual Wyoming port; existing satellites work unchanged |
+| **Wyoming over WebSocket**, `/api/v1/voice` on the HTTP port | browser push-to-talk in `alfred-web` | Browsers cannot open raw TCP; see 1.1 |
 
-Port numbers and the WebSocket path: *TBD in P3*.
+Both ports are configurable on the server.
+
+### 1.1 Browser transport (Wyoming over WebSocket)
+
+- **URL:** `ws://<host>/api/v1/voice` (`wss://` behind a TLS reverse proxy). Same host and port as the
+  dashboard, so the session cookie is sent and no CORS is needed. Listed in openapi.yaml as
+  `openVoiceSocket`.
+- **Auth:** the owner's `alfred_session` cookie on the upgrade request. No or invalid session → `401`.
+  The server only accepts an `Origin` equal to its own host, otherwise `403` (blocks cross-site
+  WebSocket hijacking). When the session ends (logout, password change), the server closes the socket.
+- **Hello:** the browser sends `alfred-hello` without `token` and with `device.type: "browser"`; a
+  `token` sent here is ignored. On TCP `token` stays required. The server answers `alfred-welcome`
+  with a temporary `deviceId` for this connection; browsers are not listed in `GET /devices` and
+  have no room.
+- **Framing:** one WebSocket **binary** message = exactly one Wyoming event, with the same bytes as on
+  TCP (header JSON line + optional data + optional payload, section 2). The server closes the socket
+  with code `1003` (unsupported data) on a text message.
+- **Audio:** same as TCP. The browser converts microphone audio to 16 kHz, 16-bit, mono PCM itself.
 
 ## 2. Wyoming framing (unchanged from upstream)
 
@@ -34,7 +51,8 @@ output format is announced in `audio-start`.
 ## 3. Connection lifecycle
 
 1. Device connects.
-2. Device sends `alfred-hello` (see 4.1) with its token and the protocol version it speaks.
+2. Device sends `alfred-hello` (see 4.1) with its token (browser: session cookie instead, see 1.1)
+   and the protocol version it speaks.
 3. Server answers `alfred-welcome` or `error` and closes.
 4. Voice turns (section 5) until either side disconnects. Devices reconnect with backoff
    (start 0.5 s, double, max 5 s).
