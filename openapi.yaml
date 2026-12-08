@@ -179,6 +179,10 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Provider" }
+              example:
+                - { id: prov_ollama, name: Ollama (local), kind: openai-compatible, baseUrl: "http://ollama:11434/v1", hasApiKey: false }
+                - { id: prov_speaches, name: Speaches (local voice), kind: openai-compatible, baseUrl: "http://speaches:8000/v1", hasApiKey: false }
+                - { id: prov_anthropic, name: Anthropic, kind: anthropic-compatible, baseUrl: "https://api.anthropic.com", hasApiKey: true }
         "401": { $ref: "#/components/responses/Unauthorized" }
     post:
       operationId: createProvider
@@ -195,6 +199,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Provider" }
+              example: { id: prov_anthropic, name: Anthropic, kind: anthropic-compatible, baseUrl: "https://api.anthropic.com", hasApiKey: true }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
@@ -216,6 +221,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Provider" }
+              example: { id: prov_ollama, name: Ollama (GPU box), kind: openai-compatible, baseUrl: "http://192.168.1.20:11434/v1", hasApiKey: false }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -232,6 +238,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: provider_in_use, message: "Ollama (local) is still used for the full model. Pick another model first." }
 
   /providers/{id}/test:
     parameters:
@@ -246,6 +253,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ProviderTestResult" }
+              example: { ok: true, message: "Connected. 3 models found.", models: ["llama3.2:3b", "qwen2.5:14b", "nomic-embed-text"], voices: [] }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
 
@@ -262,6 +270,9 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Room" }
+              example:
+                - { id: room_living, name: Living room }
+                - { id: room_kitchen, name: Kitchen }
         "401": { $ref: "#/components/responses/Unauthorized" }
     post:
       operationId: createRoom
@@ -278,6 +289,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Room" }
+              example: { id: room_office, name: Office }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
@@ -299,6 +311,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Room" }
+              example: { id: room_living, name: Lounge }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -324,6 +337,10 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Device" }
+              example:
+                - { id: dev_desktop, name: Desk PC, type: desktop, roomId: room_living, online: true, lastSeenAt: "2026-12-08T19:42:10Z" }
+                - { id: dev_kitchen, name: Kitchen satellite, type: satellite, roomId: room_kitchen, online: false, lastSeenAt: "2026-12-07T22:15:03Z" }
+                - { id: dev_phone, name: Bruce's phone, type: phone, roomId: null, online: false, lastSeenAt: null }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /devices/pairing-codes:
@@ -337,6 +354,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/PairingCode" }
+              example: { code: "482913", expiresAt: "2026-12-08T19:52:00Z" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /devices/pair:
@@ -367,12 +385,16 @@ paths:
                 properties:
                   device: { $ref: "#/components/schemas/Device" }
                   token: { type: string }
+              example:
+                device: { id: dev_kitchen, name: Kitchen satellite, type: satellite, roomId: null, online: false, lastSeenAt: null }
+                token: dev_7Qk2mX9vR4tLwN8pZs3c
         "400": { $ref: "#/components/responses/BadRequest" }
         "401":
           description: Code unknown, used or expired
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+              example: { code: invalid_pairing_code, message: "The pairing code is unknown, used or expired. Create a new one in the dashboard." }
 
   /devices/{id}:
     parameters:
@@ -397,6 +419,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Device" }
+              example: { id: dev_kitchen, name: Kitchen satellite, type: satellite, roomId: room_kitchen, online: true, lastSeenAt: "2026-12-08T19:45:31Z" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
