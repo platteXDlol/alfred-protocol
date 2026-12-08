@@ -12,7 +12,10 @@ Deps: none.
 **P2 Device event schemas** – `feat/device-event-schemas`
 JSON schemas in `schemas/` for every `alfred-*` event and `error`, with example messages.
 Adds a CI step that validates the schemas and the examples against them (moved here from P1).
-Q: JSON-schema validator. Q: capability list, emotion list, barge-in behaviour (PROTOCOL.md sections 4.1, 4.5, 5).
+Decided: ajv (draft 2020-12) in a `node:test` script; capabilities `audio-in`, `audio-out`, `display`,
+`wake-word`; emotions neutral, happy, worried, teasing, thinking, sad, surprised; barge-in confirmed,
+the server ends TTS with `audio-stop` and sends `alfred-state listening`; unknown fields allowed;
+`error.code` is a free string.
 - Given an example message that breaks its schema, then CI fails.
 Deps: P1.
 

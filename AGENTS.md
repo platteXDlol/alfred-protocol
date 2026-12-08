@@ -40,10 +40,12 @@ CI (`.github/workflows/contract-lint.yml`) runs the same commands on every pull 
 ```sh
 npm ci
 npm run lint   # Spectral lints openapi.yaml with .spectral.yaml
-npm test       # proves the ruleset rejects test/fixtures/invalid-openapi.yaml
+npm test       # proves the ruleset rejects test/fixtures/invalid-openapi.yaml,
+               # then validates examples/<event>/{valid,invalid}/ against schemas/<event>.schema.json
 ```
 
-Only errors fail. Expected: `0 errors`; the one remaining warning (`info-contact`) is accepted.
+A new device event needs `schemas/<event>.schema.json` plus at least one valid and one invalid
+example, otherwise `npm test` fails. Spectral: only errors fail. Expected: `0 errors`; the one remaining warning (`info-contact`) is accepted.
 
 ## Tickets
 
