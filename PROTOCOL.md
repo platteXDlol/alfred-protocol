@@ -1,6 +1,6 @@
 # Alfred device protocol
 
-Status: **draft 0.1.0** (milestone M1a). Sections marked *TBD* are decided in their ticket
+Status: **0.1.0** (milestone M1a). Changes are decided in a ticket
 (see [docs/TICKETS.md](docs/TICKETS.md)) and need the owner's approval.
 
 The HTTP API for the dashboard is in [openapi.yaml](openapi.yaml). This file covers how

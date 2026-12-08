@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
   title: Alfred HTTP API
-  version: 0.1.0-draft
+  version: 0.1.0
   summary: Contract between alfred-server and alfred-web (and other HTTP clients).
   description: |
-    Draft for milestone M1a. Every endpoint lives under `/api/v1`.
+    Milestone M1a. Every endpoint lives under `/api/v1`.
     The dashboard authenticates with an HttpOnly session cookie set by login or setup.
     Secrets (provider keys, Home Assistant token) are write-only: the API never returns them.
     Device audio does not use this API; see PROTOCOL.md.
