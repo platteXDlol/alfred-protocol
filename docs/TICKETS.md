@@ -52,5 +52,9 @@ Q: how `ModelSettings.textToSpeech` points to a custom voice (`customVoiceId` fi
 value like `custom:voice_…`); upload limits (5–30 s, max file size, formats, max number of voices);
 delete a voice that settings still use (409 like `provider_in_use` vs. fall back to the provider default);
 reference text left empty → server fills it via speech to text (slowcore) vs. required.
+Decided: `ModelRef.customVoiceId` (either `voice` or `customVoiceId`, enforced with `not`); 5–30 s,
+max 10 MB, WAV/MP3/OGG/FLAC/M4A/WebM, no limit on the number of voices; deleting a voice in use
+clears `customVoiceId` (fallback to the provider default, no 409); empty reference text → server
+transcribes with the configured speech to text, editable via `PATCH /voices/{id}`.
 - Given an upload example that breaks the schema, then `npm run lint` fails.
 Deps: P5.
