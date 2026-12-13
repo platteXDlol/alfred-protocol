@@ -36,3 +36,21 @@ Deps: P1.
 **P5 Release v0.1.0** – owner tags `v0.1.0` after P1–P4 are merged; CHANGELOG section renamed.
 Decided: "draft" label dropped (`info.version: 0.1.0`, status lines in PROTOCOL.md and README.md).
 Deps: P1–P4.
+
+## Custom voices (added 2026-12-13)
+
+Decided (owner): a **voice library in Alfred**. The owner uploads a few short recordings; Alfred
+stores them and sends the chosen one with every speech request to voice-cloning TTS models
+(audio.cpp CosyVoice3 / VoxCPM2: `voice_ref` = base64 WAV, `reference_text` = words spoken in the clip).
+Template: slowcore `docs/dashboard.md` ("Reference voice"), `src/providers/native-audio.ts`.
+
+**P6 Custom voices** – `feat/custom-voices`
+`/voices` in `openapi.yaml`: list, upload (multipart: name, audio file, optional reference text),
+rename / edit reference text, delete, play the stored clip. Settings can pick a custom voice for
+text to speech. Secrets: none.
+Q: how `ModelSettings.textToSpeech` points to a custom voice (`customVoiceId` field vs. a `voice`
+value like `custom:voice_…`); upload limits (5–30 s, max file size, formats, max number of voices);
+delete a voice that settings still use (409 like `provider_in_use` vs. fall back to the provider default);
+reference text left empty → server fills it via speech to text (slowcore) vs. required.
+- Given an upload example that breaks the schema, then `npm run lint` fails.
+Deps: P5.
