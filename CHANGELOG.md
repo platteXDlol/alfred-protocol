@@ -5,6 +5,10 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+### Added
+- Custom voices (`voices` tag): `GET/POST /voices` (multipart upload, 5–30 s, max 10 MB; empty reference text is filled by speech to text), `PATCH/DELETE /voices/{id}`, `GET /voices/{id}/audio` (24 kHz mono WAV). Schemas `Voice`, `VoicePatch`.
+- `ModelRef.customVoiceId` (text to speech only): use an uploaded voice for voice cloning; either `voice` or `customVoiceId`. Deleting a voice in use clears it, so Alfred falls back to the provider's default voice.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
