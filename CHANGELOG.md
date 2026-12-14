@@ -5,6 +5,8 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.2.0] - 2026-12-14
+
 ### Added
 - Known error codes (`PROTOCOL.md` 4.6): `invalid_event`, `too_many_connections`, `invalid_audio`, `recording_too_long`, `not_configured`, `provider_failed`, with whether the connection stays open. Not breaking: `code` stays a free string.
 - Custom voices (`voices` tag): `GET/POST /voices` (multipart upload, 5–30 s, max 10 MB; empty reference text is filled by speech to text), `PATCH/DELETE /voices/{id}`, `GET /voices/{id}/audio` (24 kHz mono WAV). Schemas `Voice`, `VoicePatch`.
@@ -25,4 +27,5 @@ while `0.x`, a minor version may contain breaking changes.
 ### Changed
 - `alfred-hello`: `token` is optional in the schema (omitted on the browser WebSocket; still required on TCP).
 
+[0.2.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.2.0
 [0.1.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.1.0

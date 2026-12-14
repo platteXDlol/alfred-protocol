@@ -35,6 +35,9 @@ Deps: P1.
 
 **P5 Release v0.1.0** – owner tags `v0.1.0` after P1–P4 are merged; CHANGELOG section renamed.
 Decided: "draft" label dropped (`info.version: 0.1.0`, status lines in PROTOCOL.md and README.md).
+
+**P7 Release v0.2.0** – custom voices (P6) and known error codes; CHANGELOG section renamed, tag `v0.2.0`.
+Decided: the device protocol keeps its own version `0.1.0` (unchanged for devices); `info.version: 0.2.0`.
 Deps: P1–P4.
 
 ## Custom voices (added 2026-12-13)
