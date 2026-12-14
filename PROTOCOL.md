@@ -139,6 +139,9 @@ device                          server
 ## 6. Versioning
 
 - Semantic versioning via git tags on this repo (`v0.1.0`, …).
+- The device protocol has its own version (the `protocol` field in `alfred-hello` / `alfred-welcome`, the
+  status line above). It only changes when this document or `schemas/` change for devices; a release that
+  only changes `openapi.yaml` keeps it (`v0.2.0` still speaks device protocol `0.1.0`).
 - While `0.x`: a minor bump may break; a patch never breaks.
 - From `1.0.0`: breaking changes only with a major bump.
 - Every change is listed in [CHANGELOG.md](CHANGELOG.md).
