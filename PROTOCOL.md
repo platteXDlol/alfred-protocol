@@ -105,7 +105,18 @@ Emotions: `neutral`, `happy`, `worried`, `teasing`, `thinking`, `sad`, `surprise
 {"type": "error", "data": {"code": "unauthorized", "message": "Token revoked"}}
 ```
 `code` is a free string so new codes are not breaking; devices only display `message`.
-Known codes: `unauthorized` (missing, unknown or revoked token), `unsupported_protocol`.
+Known codes:
+
+| Code | When | Connection |
+|---|---|---|
+| `unauthorized` | missing, unknown or revoked token; an event before `alfred-hello` | closed |
+| `unsupported_protocol` | the server does not speak the device's protocol version | closed |
+| `invalid_event` | broken Wyoming frame or invalid `alfred-hello` data | closed |
+| `too_many_connections` | the server's connection limit is reached | closed |
+| `invalid_audio` | microphone `audio-start` is not 16-bit mono PCM at 8–48 kHz | open |
+| `recording_too_long` | one recording is longer than the server allows (60 s); followed by `alfred-state idle` | open |
+| `not_configured` | a model for the turn is not chosen in Settings; followed by `alfred-state idle` | open |
+| `provider_failed` | speech to text, the language model or text to speech failed; followed by `alfred-state idle` | open |
 
 ## 5. Voice turn (M1a, push-to-talk / client-delimited)
 

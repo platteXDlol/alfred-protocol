@@ -6,6 +6,7 @@ while `0.x`, a minor version may contain breaking changes.
 ## Unreleased
 
 ### Added
+- Known error codes (`PROTOCOL.md` 4.6): `invalid_event`, `too_many_connections`, `invalid_audio`, `recording_too_long`, `not_configured`, `provider_failed`, with whether the connection stays open. Not breaking: `code` stays a free string.
 - Custom voices (`voices` tag): `GET/POST /voices` (multipart upload, 5–30 s, max 10 MB; empty reference text is filled by speech to text), `PATCH/DELETE /voices/{id}`, `GET /voices/{id}/audio` (24 kHz mono WAV). Schemas `Voice`, `VoicePatch`.
 - `ModelRef.customVoiceId` (text to speech only): use an uploaded voice for voice cloning; either `voice` or `customVoiceId`. Deleting a voice in use clears it, so Alfred falls back to the provider's default voice.
 
