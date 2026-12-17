@@ -5,6 +5,9 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+### Fixed
+- `GET /turns` (`listTurns`): documents `400` (`invalid_input`, field error `limit`) for a `limit` outside 1–200 or not a whole number. Not breaking: a new error response.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

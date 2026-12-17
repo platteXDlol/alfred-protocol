@@ -51,6 +51,11 @@ Deps: P7.
 Device protocol stays `0.1.0` (only `openapi.yaml` changed).
 Deps: P8.
 
+**P10 listTurns 400** – `fix/list-turns-bad-request`
+Server T17: the contract test found that `GET /turns` had no `400` for an invalid `limit`.
+Decided (2026-12-17): add `400 BadRequest` (field error `limit`) instead of clamping the value; patch release.
+Deps: P9.
+
 ## Custom voices (added 2026-12-13)
 
 Decided (owner): a **voice library in Alfred**. The owner uploads a few short recordings; Alfred
