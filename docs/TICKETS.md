@@ -47,6 +47,10 @@ Decided (2026-12-17): `ModelSettings.fastModelAnswers: boolean`, default `false`
 with weak small models); `true` = speak the reply (quick small talk). Owner chooses per small model.
 Deps: P7.
 
+**P9 Release v0.3.0** – `fastModelAnswers` (P8); CHANGELOG section renamed, tag `v0.3.0`.
+Device protocol stays `0.1.0` (only `openapi.yaml` changed).
+Deps: P8.
+
 ## Custom voices (added 2026-12-13)
 
 Decided (owner): a **voice library in Alfred**. The owner uploads a few short recordings; Alfred

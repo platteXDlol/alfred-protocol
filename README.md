@@ -7,7 +7,7 @@ The contract between the parts of **Alfred**, a local-first home assistant.
 - [`schemas/`](schemas/) – JSON schemas for the `alfred-*` and `error` events, with valid/invalid examples in [`examples/`](examples/).
 - [`CHANGELOG.md`](CHANGELOG.md) – what changed in which version.
 
-Status: **0.2.0** for milestone M1a (device protocol `0.1.0`, see [PROTOCOL.md](PROTOCOL.md) 6).
+Status: **0.3.0** for milestone M1a (device protocol `0.1.0`, see [PROTOCOL.md](PROTOCOL.md) 6).
 
 ## Why a separate repo?
 
