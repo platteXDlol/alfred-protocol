@@ -5,6 +5,9 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+### Added
+- `ModelSettings.fastModelAnswers` (boolean, default `false`): when the fast model replies with plain text instead of calling a tool, `true` speaks it, `false` hands the text to the full model. Lets each owner choose based on their small model. Not breaking: optional field.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
