@@ -621,6 +621,7 @@ paths:
                   path: home-assistant-intent
                   transcript: Turn on the kitchen lights
                   timingsMs: { speechToText: 210, total: 480 }
+        "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /voice:
