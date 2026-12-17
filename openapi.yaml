@@ -452,6 +452,7 @@ paths:
                   speechToText: { providerId: prov_speaches, model: Systran/faster-whisper-small.en }
                   textToSpeech: { providerId: prov_speaches, model: speaches-ai/Kokoro-82M-v1.0-ONNX, voice: bm_george }
                   fastModel: { providerId: prov_ollama, model: "llama3.2:3b" }
+                  fastModelAnswers: true
                   fullModel: { providerId: prov_anthropic, model: claude-sonnet-4-5 }
                 homeAssistant: { url: "http://homeassistant.local:8123", hasToken: true }
                 search: { kind: searxng, url: "http://searxng:8080", hasApiKey: false }
@@ -478,6 +479,7 @@ paths:
                   speechToText: { providerId: prov_speaches, model: Systran/faster-whisper-small.en }
                   textToSpeech: { providerId: prov_speaches, model: speaches-ai/Kokoro-82M-v1.0-ONNX, voice: bm_george }
                   fastModel: { providerId: prov_ollama, model: "llama3.2:3b" }
+                  fastModelAnswers: false
                   fullModel: null
                 homeAssistant: { url: "http://homeassistant.local:8123", hasToken: true }
                 search: { kind: null, url: null, hasApiKey: false }
@@ -963,6 +965,12 @@ components:
         speechToText: { oneOf: [{ $ref: "#/components/schemas/ModelRef" }, { type: "null" }] }
         textToSpeech: { oneOf: [{ $ref: "#/components/schemas/ModelRef" }, { type: "null" }] }
         fastModel: { oneOf: [{ $ref: "#/components/schemas/ModelRef" }, { type: "null" }], description: Small LLM for short commands }
+        fastModelAnswers:
+          type: boolean
+          default: false
+          description: >-
+            When the fast model replies with plain text instead of calling a tool: true = speak it
+            (quick small talk), false = hand the text to the full model (safer with weak small models).
         fullModel: { oneOf: [{ $ref: "#/components/schemas/ModelRef" }, { type: "null" }], description: LLM for questions and conversation }
 
     SettingsPatch:

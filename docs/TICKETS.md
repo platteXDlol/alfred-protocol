@@ -40,6 +40,13 @@ Decided: "draft" label dropped (`info.version: 0.1.0`, status lines in PROTOCOL.
 Decided: the device protocol keeps its own version `0.1.0` (unchanged for devices); `info.version: 0.2.0`.
 Deps: P1–P4.
 
+**P8 Fast model answers** – `feat/fast-model-answers`
+Server T13 (fast path 2): the fast model gets the HA tools plus `hand_to_full_model`. Option for what happens
+when it replies with plain text instead of calling a tool.
+Decided (2026-12-17): `ModelSettings.fastModelAnswers: boolean`, default `false` (hand to the full model; safe
+with weak small models); `true` = speak the reply (quick small talk). Owner chooses per small model.
+Deps: P7.
+
 ## Custom voices (added 2026-12-13)
 
 Decided (owner): a **voice library in Alfred**. The owner uploads a few short recordings; Alfred
