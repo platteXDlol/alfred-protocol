@@ -5,6 +5,8 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.3.0] - 2026-12-17
+
 ### Added
 - `ModelSettings.fastModelAnswers` (boolean, default `false`): when the fast model replies with plain text instead of calling a tool, `true` speaks it, `false` hands the text to the full model. Lets each owner choose based on their small model. Not breaking: optional field.
 
@@ -30,5 +32,6 @@ while `0.x`, a minor version may contain breaking changes.
 ### Changed
 - `alfred-hello`: `token` is optional in the schema (omitted on the browser WebSocket; still required on TCP).
 
+[0.3.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.3.0
 [0.2.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.2.0
 [0.1.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.1.0
