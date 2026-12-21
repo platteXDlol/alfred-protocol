@@ -13,6 +13,9 @@ while `0.x`, a minor version may contain breaking changes.
 ### Changed
 - `putMemoryFile` 413 only when the content is over the limit **and** larger than the stored file, so a file over a lowered limit can still shrink. `MemoryFile` examples use the `small` limits.
 
+### Fixed
+- `getMemoryFile` / `putMemoryFile`: 404 for an unknown `{file}`; `putMemoryFile`: 400 for an invalid body (e.g. no `content`). Both were missing.
+
 ## [0.4.0] - 2026-12-17
 
 ### Added

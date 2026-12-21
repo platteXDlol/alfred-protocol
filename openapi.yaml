@@ -541,6 +541,7 @@ paths:
                 sizeBytes: 99
                 limitBytes: 1375
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
     put:
       operationId: putMemoryFile
       tags: [memory]
@@ -565,7 +566,9 @@ paths:
                 content: "# Memory\n\n- 2026-12-06: Car is due for service in January.\n- Alfred reminds Bruce to water the plants on Sundays.\n"
                 sizeBytes: 114
                 limitBytes: 2200
+        "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
         "413":
           description: Content exceeds the size limit and is larger than the stored file (a file over a lowered limit may still shrink); nothing was changed
           content:
