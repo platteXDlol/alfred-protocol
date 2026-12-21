@@ -59,6 +59,12 @@ Deps: P9.
 **P11 Release v0.3.1** – `listTurns` 400 (P10); CHANGELOG section renamed, tag `v0.3.1` (patch, not breaking).
 Deps: P10.
 
+**P12 Answer language + release v0.4.0** – `feat/language-setting`
+Server T16 (default personality): the owner can fix the answer language.
+Decided (2026-12-17): `Settings.language` = ISO 639-1 code or `null` (default: the user's language); a set language
+also drives Home Assistant's intent language and the filler phrases. Release step in the same PR (minor: new field).
+Deps: P11.
+
 ## Custom voices (added 2026-12-13)
 
 Decided (owner): a **voice library in Alfred**. The owner uploads a few short recordings; Alfred
