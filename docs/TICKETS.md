@@ -71,6 +71,12 @@ Decided (2026-12-21): `Settings.memorySize` = `small` (default; USER.md 1375, ME
 `large` (×4); lowering deletes nothing – a larger file stays and can only shrink. Release step in the same PR.
 Deps: P12.
 
+**P14 Context size + session window + release v0.6.0** – `feat/context-session-settings`
+Server T15b (conversations): history within a session needs a budget and a session end.
+Decided (2026-12-21): `ModelRef.contextTokens` per LLM (omitted = auto-detect, override wins);
+`Settings.sessionIdleMinutes` 1–120, default 15 (per device). Release step in the same PR.
+Deps: P13.
+
 ## Custom voices (added 2026-12-13)
 
 Decided (owner): a **voice library in Alfred**. The owner uploads a few short recordings; Alfred

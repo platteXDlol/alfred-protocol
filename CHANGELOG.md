@@ -5,6 +5,18 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.6.0] - 2026-12-21
+
+### Added
+- `ModelRef.contextTokens` (512–2000000, optional; only for `fastModel` / `fullModel`): context size in tokens, the budget for prompt, memory and history. Omitted = detected from the provider (8192 if it cannot).
+- `Settings.sessionIdleMinutes` / `SettingsPatch.sessionIdleMinutes` (1–120, default 15): a conversation with a device ends after this many minutes of silence. Required in `Settings` responses; optional in a patch.
+
+### Changed
+- `deleteSessions` also deletes the voice turns (`/turns`), since they contain what was said.
+- `exportMemory` documents the zip contents: `USER.md`, `MEMORY.md`, `conversations.json`.
+
+Not breaking for clients: new fields.
+
 ## [0.5.0] - 2026-12-21
 
 ### Added
@@ -53,6 +65,7 @@ while `0.x`, a minor version may contain breaking changes.
 ### Changed
 - `alfred-hello`: `token` is optional in the schema (omitted on the browser WebSocket; still required on TCP).
 
+[0.6.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.6.0
 [0.5.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.5.0
 [0.4.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.4.0
 [0.3.1]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.3.1
