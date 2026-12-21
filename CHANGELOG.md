@@ -5,6 +5,11 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.4.0] - 2026-12-17
+
+### Added
+- `Settings.language` / `SettingsPatch.language`: answer language as an ISO 639-1 code (`de`, `en`, …); `null` (default) = answer in the language the user speaks. A set language also applies to Home Assistant's intents and the filler phrases. Required in `Settings` responses; optional in a patch. Not breaking for clients: a new field.
+
 ## [0.3.1] - 2026-12-17
 
 ### Fixed
@@ -37,6 +42,7 @@ while `0.x`, a minor version may contain breaking changes.
 ### Changed
 - `alfred-hello`: `token` is optional in the schema (omitted on the browser WebSocket; still required on TCP).
 
+[0.4.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.4.0
 [0.3.1]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.3.1
 [0.3.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.3.0
 [0.2.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.2.0
