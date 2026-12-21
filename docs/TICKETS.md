@@ -65,6 +65,12 @@ Decided (2026-12-17): `Settings.language` = ISO 639-1 code or `null` (default: t
 also drives Home Assistant's intent language and the filler phrases. Release step in the same PR (minor: new field).
 Deps: P11.
 
+**P13 Memory size + release v0.5.0** – `feat/memory-size`
+Server T15a (memory): the owner fits the memory files to their model.
+Decided (2026-12-21): `Settings.memorySize` = `small` (default; USER.md 1375, MEMORY.md 2200 bytes) / `medium` (×2) /
+`large` (×4); lowering deletes nothing – a larger file stays and can only shrink. Release step in the same PR.
+Deps: P12.
+
 ## Custom voices (added 2026-12-13)
 
 Decided (owner): a **voice library in Alfred**. The owner uploads a few short recordings; Alfred
