@@ -5,6 +5,14 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.7.0] - 2026-12-21
+
+### Added
+- `Settings.personality` / `SettingsPatch.personality`: preset `butler` (default), `friendly`, `brief` or `custom` with `customText` (max 2000 characters, kept when another preset is chosen). Replaces only the character description of the system prompt. Choosing `custom` without a text gives a field error at `personality.customText`.
+- `Settings.weatherLocation` (`{ name, country, latitude, longitude }` or `null`) and `SettingsPatch.weatherLocation` (a place name the server geocodes with Open-Meteo, or `null` to clear; no match gives a field error at `weatherLocation`). Used for the weather when Home Assistant does not answer it.
+
+Not breaking for clients: new fields (required in `Settings` responses, optional in a patch).
+
 ## [0.6.0] - 2026-12-21
 
 ### Added
