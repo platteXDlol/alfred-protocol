@@ -5,6 +5,14 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.5.0] - 2026-12-21
+
+### Added
+- `Settings.memorySize` / `SettingsPatch.memorySize`: `small` (default; USER.md 1375, MEMORY.md 2200 bytes), `medium` (twice) or `large` (four times) – the owner fits the memory to their model. Required in `Settings` responses; optional in a patch. Not breaking for clients: a new field.
+
+### Changed
+- `putMemoryFile` 413 only when the content is over the limit **and** larger than the stored file, so a file over a lowered limit can still shrink. `MemoryFile` examples use the `small` limits.
+
 ## [0.4.0] - 2026-12-17
 
 ### Added
@@ -42,6 +50,7 @@ while `0.x`, a minor version may contain breaking changes.
 ### Changed
 - `alfred-hello`: `token` is optional in the schema (omitted on the browser WebSocket; still required on TCP).
 
+[0.5.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.5.0
 [0.4.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.4.0
 [0.3.1]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.3.1
 [0.3.0]: https://github.com/platteXDlol/alfred-protocol/releases/tag/v0.3.0
