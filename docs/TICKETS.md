@@ -98,3 +98,19 @@ clears `customVoiceId` (fallback to the provider default, no 409); empty referen
 transcribes with the configured speech to text, editable via `PATCH /voices/{id}`.
 - Given an upload example that breaks the schema, then `npm run lint` fails.
 Deps: P5.
+
+## M1b (planned 2026-12-21)
+
+**P15 Personality + weather location + release v0.7.0** – `feat/personality-weather`
+Server T21/T22, web W15/W16. `Settings.personality`: `{ preset: butler | friendly | brief | custom,
+customText: string (max 2000, required for custom) }`, default `butler`. `Settings.weatherLocation`:
+`{ name, country, latitude, longitude } | null` in responses; the patch sends a place name (string) or
+null, the server geocodes it (unknown place → 400 at `weatherLocation`). Release step in the same PR.
+Deps: P14.
+
+**P16 Flashcards API + release v0.8.0** – `feat/flashcards`
+Server T24, web W17. `GET/POST /decks`, `PATCH/DELETE /decks/{id}`, `GET/POST /decks/{id}/cards`,
+`PATCH/DELETE /decks/{id}/cards/{cardId}`, `POST /decks/{id}/import` (CSV as text/csv, response: number
+of cards added). Deck: id, name, cardCount, dueCount, createdAt. Card: id, front, back, due (date),
+intervalDays, repetitions. 400 with the CSV line number on a bad line; 413 over 1 MB.
+Deps: P15.
