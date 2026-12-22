@@ -5,6 +5,16 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.9.0] - 2026-12-22
+
+### Added
+- Flashcards (tag `flashcards`): `/decks` (`listDecks`, `createDeck`, `updateDeck`, `deleteDeck`), `/decks/{id}/cards` (`listCards`, `createCard`), `/decks/{id}/cards/{cardId}` (`updateCard`, `deleteCard`) and `/decks/{id}/import` (`importCards`, CSV as `text/csv`).
+- `Deck` `{ id, name, cardCount, dueCount, newCount, createdAt }`; names 1–80, unique ignoring case (`409 name_taken`), so a voice quiz can find the deck by name.
+- `Card` `{ id, front, back, due, intervalDays, repetitions }` (SM-2 state; `due: null` = new). Front and back 1–500 characters; at most 5000 cards per deck (`400 deck_full`).
+- CSV import: tab, comma or semicolon, quotes; duplicates skipped; all or nothing with the line number in `fields.csv` (`400 invalid_csv`); `413` over 1 MB. Result `{ added, skipped }`.
+
+Not breaking for clients: new paths only.
+
 ## [0.8.0] - 2026-12-22
 
 ### Added
