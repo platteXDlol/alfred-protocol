@@ -119,4 +119,7 @@ Server T24, web W17. `GET/POST /decks`, `PATCH/DELETE /decks/{id}`, `GET/POST /d
 `PATCH/DELETE /decks/{id}/cards/{cardId}`, `POST /decks/{id}/import` (CSV as text/csv, response: number
 of cards added). Deck: id, name, cardCount, dueCount, createdAt. Card: id, front, back, due (date),
 intervalDays, repetitions. 400 with the CSV line number on a bad line; 413 over 1 MB.
+Owner (2026-12-22): own small system, not an external MCP (quiz state on the server, works with small
+models, no extra app); CSV import only, no `.apkg`. Added while writing it: deck names unique ignoring
+case (409), `newCount`, import result `{ added, skipped }`, 500 characters per side, 5000 cards per deck.
 Deps: P15.
