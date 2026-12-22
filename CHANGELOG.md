@@ -5,6 +5,14 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.8.0] - 2026-12-22
+
+### Added
+- `/personalities` (`listPersonalities`, `createPersonality`, `updatePersonality`, `deletePersonality`): the owner's saved personalities with `name` (1–40, unique ignoring case, else `409 name_taken`) and `text` (1–2000). Deleting the active one sets the personality back to butler.
+
+### Changed
+- **BREAKING:** `Settings.personality` is now `PersonalitySetting` `{ preset, customId }`: `custom` uses the saved personality `customId` (must exist, else a field error at `personality.customId`). `customText` is removed; servers move a stored text into a saved personality named "Custom".
+
 ## [0.7.0] - 2026-12-21
 
 ### Added

@@ -108,7 +108,13 @@ customText: string (max 2000, required for custom) }`, default `butler`. `Settin
 null, the server geocodes it (unknown place → 400 at `weatherLocation`). Release step in the same PR.
 Deps: P14.
 
-**P16 Flashcards API + release v0.8.0** – `feat/flashcards`
+**P17 Saved personalities + release v0.8.0 (BREAKING)** – `feat/saved-personalities`
+Owner (2026-12-22): own personalities are saved in a list (name + text), chosen in the personality
+dropdown, edited and deleted. `/personalities` CRUD; `Settings.personality` = `{ preset, customId }`
+(`customText` removed). Names unique ignoring case (409). Deleting the active one → butler.
+Deps: P15.
+
+**P16 Flashcards API + release v0.9.0** – `feat/flashcards`
 Server T24, web W17. `GET/POST /decks`, `PATCH/DELETE /decks/{id}`, `GET/POST /decks/{id}/cards`,
 `PATCH/DELETE /decks/{id}/cards/{cardId}`, `POST /decks/{id}/import` (CSV as text/csv, response: number
 of cards added). Deck: id, name, cardCount, dueCount, createdAt. Card: id, front, back, due (date),
