@@ -5,6 +5,13 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.10.0] - 2026-12-23
+
+### Added
+- `ModelSettings.fullModelThinking` (boolean, default `false`): whether a reasoning model may think before it answers. Off by default, because thinking delays the first spoken word.
+
+Not breaking for clients: a new optional field. Servers change behaviour: thinking is off unless it is switched on.
+
 ## [0.9.0] - 2026-12-22
 
 ### Added
