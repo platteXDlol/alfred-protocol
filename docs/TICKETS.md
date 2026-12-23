@@ -123,3 +123,10 @@ Owner (2026-12-22): own small system, not an external MCP (quiz state on the ser
 models, no extra app); CSV import only, no `.apkg`. Added while writing it: deck names unique ignoring
 case (409), `newCount`, import result `{ added, skipped }`, 500 characters per side, 5000 cards per deck.
 Deps: P15.
+
+## Speed (planned 2026-12-23)
+
+**P18 Thinking switch + release v0.10.0** – `feat/full-model-thinking`
+Server T31, web W18. `ModelSettings.fullModelThinking` (boolean, default false). Measured with the
+owner's full model: first answer text after 0.3–0.4 s without thinking, 1.4–2.4 s with it.
+Deps: P16.
