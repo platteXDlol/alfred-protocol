@@ -130,3 +130,7 @@ Deps: P15.
 Server T31, web W18. `ModelSettings.fullModelThinking` (boolean, default false). Measured with the
 owner's full model: first answer text after 0.3–0.4 s without thinking, 1.4–2.4 s with it.
 Deps: P16.
+
+**P19 Meaning of the thinking switch + release v0.10.1** – `docs/thinking-while-choosing-tools`
+Server T38. Description of `fullModelThinking` only: the first step may always think.
+Deps: P18.
