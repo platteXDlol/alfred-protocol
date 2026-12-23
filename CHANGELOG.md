@@ -5,6 +5,13 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.10.1] - 2026-12-23
+
+### Changed
+- `ModelSettings.fullModelThinking`: description only. `false` now allows thinking in the first step (choosing tools or answering directly) and only skips it while wording an answer from tool results. Without thinking in the first step, follow-ups such as "And eggs" were not carried out reliably.
+
+No schema change.
+
 ## [0.10.0] - 2026-12-23
 
 ### Added
