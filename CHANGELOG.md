@@ -5,6 +5,13 @@ while `0.x`, a minor version may contain breaking changes.
 
 ## Unreleased
 
+## [0.10.2] - 2027-01-01
+
+### Changed
+- `uploadVoice`: recordings of any length from 5 s on, up to 100 MB (was 5–30 s, 10 MB). The server stores the first 14 s; when it cuts, it writes the reference text for the stored part itself and ignores the sent one.
+
+No schema change.
+
 ## [0.10.1] - 2026-12-23
 
 ### Changed

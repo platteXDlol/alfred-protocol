@@ -134,3 +134,8 @@ Deps: P16.
 **P19 Meaning of the thinking switch + release v0.10.1** – `docs/thinking-while-choosing-tools`
 Server T38. Description of `fullModelThinking` only: the first step may always think.
 Deps: P18.
+
+## Voices (2027-01-01)
+
+**P25 Voice recordings of any length + release v0.10.2** – `feat/voice-any-length`
+Owner: upload any length, use only 14 s. VoxCPM2 in audio.cpp answers 500 from about 15 s on.
